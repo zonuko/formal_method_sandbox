@@ -1,0 +1,9 @@
+*.cs
+*.csproj
+*.dll
+*.exe
+*.pdb
+*.deps.json
+*.runtimeconfig.json
+obj/
+bin/
