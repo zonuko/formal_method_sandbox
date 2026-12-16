@@ -1,0 +1,20 @@
+name: Kani CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run unit tests
+        working-directory: kani-sandbox
+        run: cargo test
+      - name: Run Kani Verifier
+        uses: model-checking/kani-github-action@v1
+        with:
+          working-directory: ./kani-sandbox

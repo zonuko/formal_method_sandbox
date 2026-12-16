@@ -1,0 +1,15 @@
+C:\Users\fuji3\develop\03.github\formal_method_sandbox\dafny-sandbox\src\obj\Debug\net8.0\BinarySearch.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\fuji3\develop\03.github\formal_method_sandbox\dafny-sandbox\src\obj\Debug\net8.0\BinarySearch.AssemblyInfoInputs.cache
+C:\Users\fuji3\develop\03.github\formal_method_sandbox\dafny-sandbox\src\obj\Debug\net8.0\BinarySearch.AssemblyInfo.cs
+C:\Users\fuji3\develop\03.github\formal_method_sandbox\dafny-sandbox\src\obj\Debug\net8.0\BinarySearch.csproj.CoreCompileInputs.cache
+C:\Users\fuji3\develop\03.github\formal_method_sandbox\dafny-sandbox\src\obj\Debug\net8.0\BinarySearch.sourcelink.json
+C:\Users\fuji3\develop\03.github\formal_method_sandbox\dafny-sandbox\src\BinarySearch.exe
+C:\Users\fuji3\develop\03.github\formal_method_sandbox\dafny-sandbox\src\obj\Debug\net8.0\BinarySearch.dll
+C:\Users\fuji3\develop\03.github\formal_method_sandbox\dafny-sandbox\src\obj\Debug\net8.0\refint\BinarySearch.dll
+C:\Users\fuji3\develop\03.github\formal_method_sandbox\dafny-sandbox\src\obj\Debug\net8.0\BinarySearch.pdb
+C:\Users\fuji3\develop\03.github\formal_method_sandbox\dafny-sandbox\src\BinarySearch.deps.json
+C:\Users\fuji3\develop\03.github\formal_method_sandbox\dafny-sandbox\src\obj\Debug\net8.0\BinarySearch.genruntimeconfig.cache
+C:\Users\fuji3\develop\03.github\formal_method_sandbox\dafny-sandbox\src\BinarySearch.runtimeconfig.json
+C:\Users\fuji3\develop\03.github\formal_method_sandbox\dafny-sandbox\src\BinarySearch.dll
+C:\Users\fuji3\develop\03.github\formal_method_sandbox\dafny-sandbox\src\obj\Debug\net8.0\ref\BinarySearch.dll
+C:\Users\fuji3\develop\03.github\formal_method_sandbox\dafny-sandbox\src\BinarySearch.pdb

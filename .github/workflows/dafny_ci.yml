@@ -1,0 +1,28 @@
+name: Dafny CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dafny-lang/setup-dafny-action@v1
+        with:
+          dafny-version: "4.11.0"
+      - name: Verify Dafny programs
+        working-directory: dafny-sandbox
+        run: |
+          dafny verify src/BinarySearch.dfy
+          dafny verify src/RingBuffer.dfy
+          dafny verify src/LPCertificate.dfy
+      - name: Run Dafny programs
+        working-directory: dafny-sandbox
+        run: |
+          dafny run src/BinarySearch.dfy --no-verify
+          dafny run src/RingBuffer.dfy --no-verify
+          dafny run src/LPCertificate.dfy --no-verify
