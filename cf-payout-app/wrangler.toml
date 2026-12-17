@@ -1,0 +1,29 @@
+name = "cf-payout-app"
+main = "crates/worker-api/build/worker/shim.mjs"
+compatibility_date = "2025-03-01"
+
+[build]
+command = "cd crates/worker-api && worker-build --release"
+
+# フル Rust (Leptos) でビルドしたフロントエンド WASM を同一オリジンで配信
+[assets]
+directory = "./crates/frontend/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+# 横断検索・明細一覧・振込 CSV 集約用の Cloudflare D1
+[[d1_databases]]
+binding = "DB"
+database_name = "cf-payout-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# クリエイター単位の厳密直列実行・二重振込防止用の Durable Object
+[durable_objects]
+bindings = [
+  { name = "CREATOR_LEDGER", class_name = "CreatorLedgerDO" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["CreatorLedgerDO"]

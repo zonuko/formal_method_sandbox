@@ -1,0 +1,8 @@
+[package]
+name = "protocol"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+domain-core = { path = "../domain-core" }
+serde = { version = "1.0", features = ["derive"] }

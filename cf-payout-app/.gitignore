@@ -1,0 +1,9 @@
+.tools/
+target/
+dist/
+build/
+.wrangler/
+node_modules/
+*_TTrace_*.tla
+*_TTrace_*.bin
+states/

@@ -51,8 +51,18 @@
 
 - [`src/binary_search.rs`](kani-sandbox/src/binary_search.rs) — Dafny 版と同じ二分探索を**不変条件ゼロ**で Kani 検証
 - [`src/ring_buffer.rs`](kani-sandbox/src/ring_buffer.rs) — リングバッファの差分検証（Differential Verification）
-- [`src/safe_math.rs`](kani-sandbox/src/safe_math.rs) — オーバーフロー反例発見（`#[kani::should_panic]`）と `unsafe` (`get_unchecked`) の安全性検証
+- [`src/safe_math.rs`](kani-sandbox/src/safe_math.rs) — オーバーフロー反例発見（`#[kani::should_panic]`）＆ `unsafe` (`get_unchecked`) の安全性検証
 - [Kani 入門ガイド](kani-sandbox/docs/guide-kani.md)
+
+### 5. [`cf-payout-app/`](cf-payout-app/) — 実践統合サンプル（フル Rust × Cloudflare × Verus / Kani / TLA+）
+
+同人電子書籍サイト向け **クリエイター売上管理・月次締め・支払出力・組戻基盤** のフルスタックサンプルアプリです。
+
+- [`crates/domain-core/`](cf-payout-app/crates/domain-core/) — 純粋 Rust ドメイン核（**Verus 無界証明** + **Kani 有界検証** + 振込 CSV 検算）
+- [`specs/PayoutWorkflow.tla`](cf-payout-app/specs/PayoutWorkflow.tla) — 重複リトライ・締め競合・組戻再振込の **TLA+ モデル検査**
+- [`crates/worker-api/`](cf-payout-app/crates/worker-api/) — **Cloudflare Workers (`workers-rs`) + Durable Objects + D1**
+- [`crates/frontend/`](cf-payout-app/crates/frontend/) — **Leptos (CSR → WASM)** フル Rust 管理画面（`trunk serve` だけで動くローカル WASM デモモード内蔵）
+- [解説ガイド](cf-payout-app/docs/guide-cf-payout.md) / [README](cf-payout-app/README.md)
 
 ---
 
