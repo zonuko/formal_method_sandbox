@@ -16,8 +16,9 @@
 | **L5: ランタイム E2E** | `tools/run-e2e.mjs` (Playwright) | 実ブラウザで予約→ダフ屋阻止→リセール→入場精算までを実行し `artifacts/e2e/report.md` とスクショを自動出力 |
 | **L6: 形式手法** | **Verus** (`crates/verified-core`) + **TLA+ / TLC** (`specs/TicketEscrow.tla`) | 同一 Rust コードを無界証明（在庫保存・複式会計保存・エスクロー一致・ダフ屋禁止・終端吸収・53bit 安全）＋並行・期限切れ・冪等性の全状態モデル検査 |
 
-> **人間のコードレビューを無くす代わりに何を検証するか？**
-> 詳しくは [docs/human-review-guide.md](./docs/human-review-guide.md) を参照してください。
+> **初めてこのアプリを見る方へ**
+> * 全体の目的・設計理由（Why）・15 分で理解する読み解き順: [docs/architecture-guide.md](./docs/architecture-guide.md)
+> * 人間のコードレビューを無くす代わりに検証する 5 項目: [docs/human-review-guide.md](./docs/human-review-guide.md)
 
 ## セットアップ & 検証コマンド
 

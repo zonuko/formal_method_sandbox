@@ -72,7 +72,7 @@
 - [`crates/wasm-bridge/`](ticket-escrow-app/crates/wasm-bridge/) & [`crates/xtask/`](ticket-escrow-app/crates/xtask/) — 薄い FFI 境界＋Verus チート禁止ガード＋状態遷移図自動生成 (`artifacts/state-chart.md`)
 - [`packages/api/`](ticket-escrow-app/packages/api/) & [`packages/ui/`](ticket-escrow-app/packages/ui/) — **Hono API + React/Vite UI**（ブラウザ＆Node 双方で同一の検証済み WASM を実行）
 - [`tests/`](ticket-escrow-app/tests/) & [`specs/TicketEscrow.tla`](ticket-escrow-app/specs/TicketEscrow.tla) — L1 アーキテクチャテスト・`slop-guard`・WASM 53bit 境界テスト・`fast-check` Stateful PBT・Playwright E2E・TLA+ モデル検査
-- [人間レビューガイド（コードレビューの代替 5 項目）](ticket-escrow-app/docs/human-review-guide.md) / [README](ticket-escrow-app/README.md)
+- [技術解説＆読み解きガイド](ticket-escrow-app/docs/architecture-guide.md) / [人間レビューガイド（コードレビューの代替 5 項目）](ticket-escrow-app/docs/human-review-guide.md) / [README](ticket-escrow-app/README.md)
 
 ---
 
