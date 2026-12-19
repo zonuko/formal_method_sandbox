@@ -1,0 +1,30 @@
+[package]
+name = "verified-core"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+vstd = "=0.0.0-2026-12-13-1030"
+serde = { version = "1.0", features = ["derive"] }
+
+[package.metadata.verus]
+verify = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = [
+    'cfg(verus_only)',
+    'cfg(verus_keep_ghost)',
+] }
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+float_arithmetic = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+assign_op_pattern = "allow"
+match_like_matches_macro = "allow"
+single_match = "allow"
+ptr_arg = "allow"

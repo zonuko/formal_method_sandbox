@@ -1,0 +1,53 @@
+{
+  "name": "ticket-escrow-app",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/shared",
+    "packages/api",
+    "packages/ui"
+  ],
+  "scripts": {
+    "wasm:build": "wasm-pack build crates/wasm-bridge --target web --out-dir ../../packages/core-wasm/pkg --out-name core_wasm",
+    "format": "oxfmt --write packages tests tools",
+    "format:check": "oxfmt --check packages tests tools",
+    "lint:ox": "oxlint packages tests tools",
+    "lint:slop": "eslint packages/ui/src",
+    "guard:ts": "node tools/check-guards.mjs",
+    "guard:rust": "cargo run -p xtask -- guard",
+    "statechart": "cargo run -p xtask -- statechart",
+    "statechart:check": "cargo run -p xtask -- statechart --check",
+    "typecheck": "tsc -b",
+    "clippy": "cargo clippy --workspace --all-targets -- -D warnings",
+    "test:rust": "cargo test --workspace",
+    "test:arch": "vitest run tests/arch",
+    "test:bridge": "vitest run tests/bridge",
+    "test:integration": "vitest run tests/integration",
+    "test:pbt": "vitest run tests/pbt",
+    "verify:verus": "node tools/run-verus.mjs",
+    "verify:tla": "node tools/run-tla.mjs",
+    "verify:e2e": "node tools/run-e2e.mjs",
+    "build:ui": "npm --workspace @ticket-escrow/ui run build",
+    "dev:api": "npm --workspace @ticket-escrow/api run dev",
+    "dev:ui": "npm --workspace @ticket-escrow/ui run dev",
+    "verify:fast": "npm run guard:rust && npm run guard:ts && npm run format:check && npm run lint:ox && npm run lint:slop && npm run typecheck && npm run statechart:check && npm run clippy && npm run test:rust && npm run test:arch && npm run test:bridge && npm run test:integration",
+    "verify:pr": "npm run verify:fast && npm run verify:verus && npm run test:pbt && npm run build:ui && npm run verify:e2e",
+    "verify:deep": "npm run verify:pr && npm run verify:tla"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@typescript-eslint/parser": "^8.31.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "eslint": "^9.25.0",
+    "fast-check": "^4.0.0",
+    "oxfmt": "^0.76.0",
+    "oxlint": "^1.91.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.2",
+    "vitest": "^3.1.2"
+  }
+}

@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/verified-core",
+    "crates/wasm-bridge",
+    "crates/xtask",
+]
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+float_arithmetic = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"

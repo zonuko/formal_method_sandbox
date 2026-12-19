@@ -1,0 +1,18 @@
+Command: cargo-verus verify -p verified-core
+ExitCode: 0
+
+verification results:: 2408 verified, 0 errors
+verification results:: 74 verified, 0 errors
+
+    Checking vstd v0.0.0-2026-12-13-1030
+    Checking verified-core v0.1.0 (C:\Users\fuji3\develop\03.github\formal_method_sandbox\ticket-escrow-app\crates\verified-core)
+warning: unused dependency `serde`
+ --> crates\verified-core\Cargo.toml:8:1
+  |
+8 | serde = { version = "1.0", features = ["derive"] }
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `serde`
+warning: `verified-core` (manifest) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 50.22s

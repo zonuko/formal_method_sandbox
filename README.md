@@ -64,6 +64,16 @@
 - [`crates/frontend/`](cf-payout-app/crates/frontend/) — **Leptos (CSR → WASM)** フル Rust 管理画面（`trunk serve` だけで動くローカル WASM デモモード内蔵）
 - [解説ガイド](cf-payout-app/docs/guide-cf-payout.md) / [README](cf-payout-app/README.md)
 
+### 6. [`ticket-escrow-app/`](ticket-escrow-app/) — 実践ハイブリッド構成（案 A：TypeScript 殻 × Rust/WASM Verus コア × 6 層ガード）
+
+イベント向け **座席予約・公式リセール（定価上限）・エスクロー複式精算プラットフォーム** のサンプルアプリです。
+
+- [`crates/verified-core/`](ticket-escrow-app/crates/verified-core/) — **Verus 無界証明**（同一 Rust コードをゼロ GAP で WASM ビルド：在庫保存・複式会計保存・エスクロー一致・ダフ屋禁止・終端吸収・JS 53bit 安全）
+- [`crates/wasm-bridge/`](ticket-escrow-app/crates/wasm-bridge/) & [`crates/xtask/`](ticket-escrow-app/crates/xtask/) — 薄い FFI 境界＋Verus チート禁止ガード＋状態遷移図自動生成 (`artifacts/state-chart.md`)
+- [`packages/api/`](ticket-escrow-app/packages/api/) & [`packages/ui/`](ticket-escrow-app/packages/ui/) — **Hono API + React/Vite UI**（ブラウザ＆Node 双方で同一の検証済み WASM を実行）
+- [`tests/`](ticket-escrow-app/tests/) & [`specs/TicketEscrow.tla`](ticket-escrow-app/specs/TicketEscrow.tla) — L1 アーキテクチャテスト・`slop-guard`・WASM 53bit 境界テスト・`fast-check` Stateful PBT・Playwright E2E・TLA+ モデル検査
+- [人間レビューガイド（コードレビューの代替 5 項目）](ticket-escrow-app/docs/human-review-guide.md) / [README](ticket-escrow-app/README.md)
+
 ---
 
 ## 実行コマンド一覧

@@ -1,0 +1,13 @@
+{
+  "name": "@ticket-escrow/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./wasm": "./src/wasmClient.ts"
+  },
+  "dependencies": {
+    "zod": "^3.24.2"
+  }
+}

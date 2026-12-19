@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "appName": "ticket-escrow-app",
+  "features": [
+    {
+      "id": "actor-switcher",
+      "testId": "actor-switcher",
+      "layer": "ui",
+      "description": "Switch active actor (Alice Buyer / Bob Buyer / Organizer / System)"
+    },
+    {
+      "id": "seat-map",
+      "testId": "seat-map",
+      "layer": "ui",
+      "description": "Interactive seat grid displaying live SeatStatus and face price"
+    },
+    {
+      "id": "seat-inspector",
+      "testId": "seat-inspector",
+      "layer": "ui",
+      "description": "Selected seat action panel (Hold / Confirm / List Resale / Buy Resale / CheckIn / Refund)"
+    },
+    {
+      "id": "resale-preview-box",
+      "testId": "resale-preview-box",
+      "layer": "ui",
+      "description": "Client-side WASM real-time resale price cap & fee preview"
+    },
+    {
+      "id": "audit-panel",
+      "testId": "audit-panel",
+      "layer": "ui",
+      "description": "Real-time verified accounting & seat conservation audit panel"
+    },
+    {
+      "id": "action-feedback",
+      "testId": "action-feedback",
+      "layer": "ui",
+      "description": "Latest action result or verified rejection reason banner"
+    }
+  ]
+}

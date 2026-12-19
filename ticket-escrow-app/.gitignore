@@ -1,0 +1,10 @@
+node_modules/
+target/
+dist/
+packages/*/dist/
+packages/core-wasm/pkg/
+artifacts/e2e/screenshots/
+*.log
+*.tsbuildinfo
+specs/states/
+.DS_Store
