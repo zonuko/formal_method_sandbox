@@ -1,0 +1,22 @@
+# Meta-Review & Specification Ownership
+# Changes to verification gates, cheat guards, CI workflows, verified contracts,
+# or trust boundaries require explicit human owner approval.
+
+/.github/workflows/ticket_escrow_ci.yml @zonuko
+/.github/CODEOWNERS @zonuko
+/.github/PULL_REQUEST_TEMPLATE.md @zonuko
+
+/ticket-escrow-app/crates/xtask/ @zonuko
+/ticket-escrow-app/tools/ @zonuko
+/ticket-escrow-app/tests/arch/ @zonuko
+/ticket-escrow-app/eslint.config.mjs @zonuko
+/ticket-escrow-app/.oxlintrc.json @zonuko
+/ticket-escrow-app/package.json @zonuko
+
+/ticket-escrow-app/crates/verified-core/ @zonuko
+/ticket-escrow-app/crates/wasm-bridge/ @zonuko
+/ticket-escrow-app/specs/ @zonuko
+/ticket-escrow-app/packages/shared/src/wasmClient.ts @zonuko
+/ticket-escrow-app/packages/api/src/adapters/ @zonuko
+/ticket-escrow-app/packages/api/src/app.ts @zonuko
+/ticket-escrow-app/packages/api/src/db/queries/ @zonuko

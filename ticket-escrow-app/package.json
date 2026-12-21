@@ -27,6 +27,7 @@
     "verify:verus": "node tools/run-verus.mjs",
     "verify:tla": "node tools/run-tla.mjs",
     "verify:e2e": "node tools/run-e2e.mjs",
+    "review:summary": "node tools/generate-pr-review-summary.mjs",
     "build:ui": "npm --workspace @ticket-escrow/ui run build",
     "dev:api": "npm --workspace @ticket-escrow/api run dev",
     "dev:ui": "npm --workspace @ticket-escrow/ui run dev",

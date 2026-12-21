@@ -4,6 +4,7 @@ dist/
 packages/*/dist/
 packages/core-wasm/pkg/
 artifacts/e2e/screenshots/
+artifacts/pr-review-summary.md
 *.log
 *.tsbuildinfo
 specs/states/

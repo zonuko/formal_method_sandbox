@@ -1,10 +1,29 @@
-# 人間レビューガイド（コードレビューを無くす代わりに人間が検証する 5 項目）
+# 人間レビューガイド（PR のレビュー対象を「コード」から「検証結果・契約・境界」へ移す）
 
 このアプリ（`ticket-escrow-app`）では、**実装コードのバグ・型ミス・依存崩れ・計算誤差・不正状態遷移・AI チート** は 6 層の機械ゲート（`npm run verify:deep`）に完全委譲しています。
 
-その結果、人間は **実装コード（数百〜数千行の diff）を 1 行ずつ読む代わりに、機械では絶対に検証できない以下の 5 項目（高抽象度アーティファクト＋境界の前提）だけを検証** します。
+PR を開くと CI が **Verification-First PR Review Packet**（自動コメント + Job Summary + `e2e-evidence` アーティファクト）を自動生成します。ローカルでも `npm run review:summary` で同じレポートを生成できます。
+
+人間は **実装コード（数百〜数千行の diff）を 1 行ずつ読む代わりに、PR Review Packet に集約された「検証結果・契約差分・リスク境界」だけを確認してマージ判断** します。
 
 ---
+
+## PR レビューの実際の進め方（3 ステップ）
+
+1. **PR Review Packet の `1. Verification Evidence` を見る**
+   - Verus / TLA+ / `statechart:check` / PBT / Playwright E2E がすべて緑であることを確認する。
+2. **PR Review Packet の `2. High-Attention Alerts` を見る**
+   - **⚠️ Guardrail 変更あり** と出た場合だけ、ガード・Lint・CI・`requires`/`ensures` の緩和がないか diff を目視する（`.github/CODEOWNERS` でもオーナー承認必須）。
+   - **⚠️ Trust Boundary 変更あり** と出た場合だけ、外界との前提（排他・冪等・認証・53bit 境界）を確認する。
+   - どちらも `✅` なら、実装コード diff を追う必要は原則ありません。
+3. **`3. Specification & Behavior Changes` と `e2e-evidence` スクショを見る**
+   - 抽出された契約差分、`artifacts/state-chart.md` の図表、および UI 変更時の E2E スクリーンショットが意図通りならマージする。
+
+---
+
+## 詳細観点（機械が検知できない領域の参照リスト）
+
+以下は上記 3 ステップの裏付けとなる詳細観点です（すべてを毎回手作業で辿る必要はなく、PR Review Packet で該当アラートや変更が出た領域だけを参照します）。
 
 ## チェック①：仕様（Spec）そのものがビジネス要件と合っているか
 

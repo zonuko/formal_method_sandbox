@@ -5,11 +5,19 @@ on:
     paths:
       - "ticket-escrow-app/**"
       - ".github/workflows/ticket_escrow_ci.yml"
+      - ".github/CODEOWNERS"
+      - ".github/PULL_REQUEST_TEMPLATE.md"
   pull_request:
     paths:
       - "ticket-escrow-app/**"
       - ".github/workflows/ticket_escrow_ci.yml"
+      - ".github/CODEOWNERS"
+      - ".github/PULL_REQUEST_TEMPLATE.md"
   workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
 
 jobs:
   verus:
@@ -28,6 +36,13 @@ jobs:
           VERUS_DIR=$(dirname "$(find /tmp/verus -name cargo-verus -type f | head -n 1)")
           chmod +x "$VERUS_DIR"/*
           VERUS_DIR="$VERUS_DIR" node tools/run-verus.mjs
+      - name: Upload Verus verification report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verus-report
+          path: ticket-escrow-app/artifacts/verus-report.txt
+          if-no-files-found: ignore
 
   tla:
     runs-on: ubuntu-latest
@@ -43,6 +58,13 @@ jobs:
           curl -fsSL https://github.com/tlaplus/tlaplus/releases/download/v1.8.0/tla2tools.jar \
             -o /tmp/tla2tools.jar
           TLA2TOOLS_JAR=/tmp/tla2tools.jar node tools/run-tla.mjs
+      - name: Upload TLA+ verification report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tla-report
+          path: ticket-escrow-app/artifacts/tla-report.txt
+          if-no-files-found: ignore
 
   full-stack-gates:
     runs-on: ubuntu-latest
@@ -68,3 +90,89 @@ jobs:
           npm run test:pbt
           npm run build:ui
           npm run verify:e2e
+      - name: Upload E2E report and screenshots (for Human UX Review)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-evidence
+          path: |
+            ticket-escrow-app/artifacts/e2e/report.md
+            ticket-escrow-app/artifacts/e2e/screenshots/*.png
+          if-no-files-found: ignore
+
+  pr-review-packet:
+    needs: [verus, tla, full-stack-gates]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Download Verus report
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: verus-report
+          path: ticket-escrow-app/artifacts
+      - name: Download TLA+ report
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: tla-report
+          path: ticket-escrow-app/artifacts
+      - name: Download E2E evidence
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: e2e-evidence
+          path: ticket-escrow-app/artifacts/e2e
+      - name: Generate verification-first PR review summary
+        working-directory: ticket-escrow-app
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ -n "$BASE_REF" ]; then
+            node tools/generate-pr-review-summary.mjs --base "origin/$BASE_REF"
+          else
+            node tools/generate-pr-review-summary.mjs
+          fi
+          cat artifacts/pr-review-summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Post or update PR Review Packet comment
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('node:fs');
+            const marker = '<!-- ticket-escrow-review-summary -->';
+            const body = fs.readFileSync('ticket-escrow-app/artifacts/pr-review-summary.md', 'utf8');
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number,
+            });
+            const existing = comments.find((c) => c.body && c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner,
+                repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number,
+                body,
+              });
+            }
+      - name: Enforce upstream gate status
+        if: needs.verus.result != 'success' || needs.tla.result != 'success' || needs.full-stack-gates.result != 'success'
+        run: |
+          echo "Upstream verification gate failed: verus=${{ needs.verus.result }}, tla=${{ needs.tla.result }}, full-stack-gates=${{ needs.full-stack-gates.result }}"
+          exit 1
