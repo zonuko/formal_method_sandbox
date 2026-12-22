@@ -32,7 +32,7 @@ AI による実装コストが急激に下がる中、**組織やプロダクト
 | **`verus`**（無界数学証明） | 決済・台帳・権限・枠管理など「1 ミリの破綻も許されない核」に有効。薄い CRUD アプリなら初期は `enabled: false` で開始し、重要コアが固まった段階で有効化も可能 |
 | **`tla`**（並行モデル検査） | 分散リトライ・排他競合・タイムアウト設計があるときに有効化 |
 | **`statechart`**（状態図自動同期） | 明確な状態機械を持つ場合に有効化。PR レビューの主材料になる |
-| **`slopGuard`**（UI 規約） | React で `useEffect` / 生タイマー / コメントを禁止したい場合に有効。チーム方針に合わせて `tools/eslint-plugin-slop-guard/` のルールを編集 |
+| **`slopGuard`**（UI 規約） | 一般 UI コンポーネントでの生 `useEffect` / 生タイマー / コメントを禁止。地図・WebSocket・外部ウィジェットなど本当に副作用が必要な処理は SQL 隔離と同じ発想で **`packages/ui/src/effects/` に隔離して許可** する設計 |
 | **`archRules` + `tests/arch/custom/`** | **企業の競争力が最も宿る場所。** そのプロダクト固有の地雷（例：空間インデックス破壊クエリ禁止、マルチテナント `tenant_id` 漏れ防止、個人情報ログ出力禁止、特定 SDK 直接呼び出し禁止）をテストとして蓄積する |
 | **`uiUnit`**（`tests/unit/`） | UI の純粋 ViewModel 関数や Zod スキーマ異常系をミリ秒で検証 |
 | **`pbt`**（`tests/pbt/`） | 永続化・冪等性・コアを組み合わせたランダム操作列での不変条件チェック |
@@ -60,15 +60,16 @@ AI による実装コストが急激に下がる中、**組織やプロダクト
 
 ```text
 packages/api/src/
-├── ports/                    # 外部契約 (VerifiedCorePort, StateRepositoryPort)
+├── ports/                    # 外部契約 (VerifiedCorePort, StateRepositoryPort[async runAtomic], AuditObserverPort)
 ├── domain/                   # 純粋ドメインサービス (HTTP / DB / Node / CF 非依存)
 ├── adapters/
 │   ├── primary/httpRoutes.ts # Web Standard Hono (Node / Cloudflare 共通)
 │   └── secondary/
-│       ├── inMemoryStateRepository.ts    # → 本番は D1 / PostgreSQL Adapter に差し替え
+│       ├── inMemoryStateRepository.ts    # Promise キュー直列化 (→ 本番は PostgreSQL TX / DO に差し替え)
+│       ├── consoleAuditObserver.ts       # 本番不変条件違反の構造化アラートログ出力
 │       ├── nodeWasmCoreAdapter.ts        # Node / Docker コンテナ用 WASM ロード
 │       └── cloudflareWasmCoreAdapter.ts  # Cloudflare Workers 用 CompiledWasm ロード
-├── db/queries/               # 生 SQL 完全隔離ディレクトリ
+├── db/queries/               # 生 SQL 完全隔離ディレクトリ (破壊的 DDL 禁止 & PRIMARY KEY 必須を静的検査)
 ├── entry.node.ts             # Composition Root (Docker / Cloud Run / Fly.io 等)
 └── entry.cloudflare.ts       # Composition Root (Cloudflare Workers + Static Assets)
 ```

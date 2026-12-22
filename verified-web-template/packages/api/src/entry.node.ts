@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHttpApp } from "./adapters/primary/httpRoutes.js";
+import { ConsoleAuditObserver } from "./adapters/secondary/consoleAuditObserver.js";
 import { InMemoryStateRepository } from "./adapters/secondary/inMemoryStateRepository.js";
 import { loadNodeVerifiedCore } from "./adapters/secondary/nodeWasmCoreAdapter.js";
 import { WorkspaceService } from "./domain/workspaceService.js";
@@ -12,7 +13,8 @@ import { WorkspaceService } from "./domain/workspaceService.js";
 async function main(): Promise<void> {
   const core = await loadNodeVerifiedCore();
   const repo = new InMemoryStateRepository();
-  const service = new WorkspaceService(core, repo);
+  const observer = new ConsoleAuditObserver();
+  const service = new WorkspaceService(core, repo, observer);
   const app = createHttpApp(service);
 
   const here = path.dirname(fileURLToPath(import.meta.url));

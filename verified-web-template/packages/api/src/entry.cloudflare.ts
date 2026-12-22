@@ -1,5 +1,6 @@
 import { createHttpApp } from "./adapters/primary/httpRoutes.js";
 import { loadCloudflareVerifiedCore } from "./adapters/secondary/cloudflareWasmCoreAdapter.js";
+import { ConsoleAuditObserver } from "./adapters/secondary/consoleAuditObserver.js";
 import { InMemoryStateRepository } from "./adapters/secondary/inMemoryStateRepository.js";
 import { WorkspaceService } from "./domain/workspaceService.js";
 
@@ -15,7 +16,8 @@ function getEdgeApp(): ReturnType<typeof createHttpApp> {
   }
   const core = loadCloudflareVerifiedCore();
   const repo = new InMemoryStateRepository();
-  const service = new WorkspaceService(core, repo);
+  const observer = new ConsoleAuditObserver();
+  const service = new WorkspaceService(core, repo, observer);
   edgeApp = createHttpApp(service);
   return edgeApp;
 }

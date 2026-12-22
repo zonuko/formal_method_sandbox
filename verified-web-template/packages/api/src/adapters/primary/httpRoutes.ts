@@ -18,16 +18,16 @@ export function createHttpApp(service: WorkspaceService): Hono {
 
   app.get("/api/health", (c) => c.json({ ok: true, service: "verified-web-template-api" }));
 
-  app.get("/api/workspace", (c) => c.json(service.getSnapshot()));
+  app.get("/api/workspace", async (c) => c.json(await service.getSnapshot()));
 
-  app.post("/api/workspace/reset", (c) => c.json(service.reset()));
+  app.post("/api/workspace/reset", async (c) => c.json(await service.reset()));
 
   app.post("/api/workspace/transition", async (c) => {
     const parsed = TransitionBodySchema.safeParse(await c.req.json().catch(() => null));
     if (!parsed.success) {
       return c.json({ ok: false, error: "InvalidRequestBody" }, 400);
     }
-    const res = service.transition(parsed.data.role, parsed.data.action);
+    const res = await service.transition(parsed.data.role, parsed.data.action);
     return res.ok ? c.json(res.value, 200) : c.json(res, 409);
   });
 
@@ -36,7 +36,7 @@ export function createHttpApp(service: WorkspaceService): Hono {
     if (!parsed.success) {
       return c.json({ ok: false, error: "InvalidRequestBody" }, 400);
     }
-    const res = service.reserveQuota(parsed.data.amount, parsed.data.idempotencyKey);
+    const res = await service.reserveQuota(parsed.data.amount, parsed.data.idempotencyKey);
     return res.ok ? c.json(res.value, 200) : c.json(res, 409);
   });
 
@@ -45,7 +45,7 @@ export function createHttpApp(service: WorkspaceService): Hono {
     if (!parsed.success) {
       return c.json({ ok: false, error: "InvalidRequestBody" }, 400);
     }
-    const res = service.releaseQuota(parsed.data.amount, parsed.data.idempotencyKey);
+    const res = await service.releaseQuota(parsed.data.amount, parsed.data.idempotencyKey);
     return res.ok ? c.json(res.value, 200) : c.json(res, 409);
   });
 

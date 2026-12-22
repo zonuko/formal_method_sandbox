@@ -27,34 +27,34 @@ const opArb: fc.Arbitrary<Op> = fc.oneof(
   }),
 );
 
-describe("L4b Stateful PBT: WorkspaceService + Idempotency + Verified WASM Core", () => {
+describe("L4b Stateful PBT: Async Atomic WorkspaceService + Idempotency + Verified WASM Core", () => {
   it("always preserves quota conservation, terminal archival, and idempotency", async () => {
     const core = await loadNodeVerifiedCore();
 
-    fc.assert(
-      fc.property(fc.array(opArb, { minLength: 1, maxLength: 40 }), (ops) => {
+    await fc.assert(
+      fc.asyncProperty(fc.array(opArb, { minLength: 1, maxLength: 40 }), async (ops) => {
         const service = new WorkspaceService(core, new InMemoryStateRepository(1_000));
         let archived = false;
 
         for (const op of ops) {
-          const before = service.getSnapshot();
+          const before = await service.getSnapshot();
           if (op.kind === "transition") {
-            service.transition(op.role, op.action);
+            await service.transition(op.role, op.action);
           } else if (op.kind === "reserve") {
             const wasApplied = before.appliedIdempotencyKeys.includes(op.key);
-            service.reserveQuota(op.amount, op.key);
+            await service.reserveQuota(op.amount, op.key);
             if (wasApplied) {
-              expect(service.getSnapshot().audit.used).toBe(before.audit.used);
+              expect((await service.getSnapshot()).audit.used).toBe(before.audit.used);
             }
           } else {
             const wasApplied = before.appliedIdempotencyKeys.includes(op.key);
-            service.releaseQuota(op.amount, op.key);
+            await service.releaseQuota(op.amount, op.key);
             if (wasApplied) {
-              expect(service.getSnapshot().audit.used).toBe(before.audit.used);
+              expect((await service.getSnapshot()).audit.used).toBe(before.audit.used);
             }
           }
 
-          const after = service.getSnapshot();
+          const after = await service.getSnapshot();
           expect(after.audit.conservation_holds).toBe(true);
           expect(after.audit.js_safe_integer_holds).toBe(true);
           expect(after.audit.used + after.audit.remaining).toBe(after.audit.limit);
@@ -70,5 +70,24 @@ describe("L4b Stateful PBT: WorkspaceService + Idempotency + Verified WASM Core"
       }),
       { numRuns: 80 },
     );
+  });
+
+  it("serializes concurrent reserve requests via runAtomic without oversubscription", async () => {
+    const core = await loadNodeVerifiedCore();
+    const service = new WorkspaceService(core, new InMemoryStateRepository(500));
+    await service.transition("Owner", "Publish");
+
+    const results = await Promise.all([
+      service.reserveQuota(300, "c-1"),
+      service.reserveQuota(300, "c-2"),
+      service.reserveQuota(300, "c-3"),
+    ]);
+    const okCount = results.filter((r) => r.ok).length;
+    expect(okCount).toBe(1);
+
+    const finalSnap = await service.getSnapshot();
+    expect(finalSnap.audit.used).toBe(300);
+    expect(finalSnap.audit.remaining).toBe(200);
+    expect(finalSnap.audit.conservation_holds).toBe(true);
   });
 });
