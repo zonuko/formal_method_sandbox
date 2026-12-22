@@ -1,0 +1,118 @@
+name: Verified Web Template CI (Hexagonal TS + Rust/WASM Verus + Policy Gates)
+
+on:
+  push:
+    paths:
+      - "verified-web-template/**"
+      - ".github/workflows/verified_web_template_ci.yml"
+  pull_request:
+    paths:
+      - "verified-web-template/**"
+      - ".github/workflows/verified_web_template_ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  verus:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust toolchain for Verus
+        run: rustup toolchain install 1.100.1-x86_64-unknown-linux-gnu --profile minimal
+      - name: Run Verus proof
+        working-directory: verified-web-template
+        run: |
+          mkdir -p /tmp/verus
+          curl -fsSL "https://github.com/verus-lang/verus/releases/download/release/0.2026.12.13.c2ee748/verus-0.2026.12.13.c2ee748-x86-linux.zip" -o /tmp/verus.zip
+          unzip -q /tmp/verus.zip -d /tmp/verus
+          VERUS_DIR=$(dirname "$(find /tmp/verus -name cargo-verus -type f | head -n 1)")
+          chmod +x "$VERUS_DIR"/*
+          VERUS_DIR="$VERUS_DIR" node tools/run-verus.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: template-verus-report
+          path: verified-web-template/artifacts/verus-report.txt
+          if-no-files-found: ignore
+
+  tla:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Run TLA+ model check
+        working-directory: verified-web-template
+        run: |
+          curl -fsSL https://github.com/tlaplus/tlaplus/releases/download/v1.8.0/tla2tools.jar -o /tmp/tla2tools.jar
+          TLA2TOOLS_JAR=/tmp/tla2tools.jar node tools/run-tla.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: template-tla-report
+          path: verified-web-template/artifacts/tla-report.txt
+          if-no-files-found: ignore
+
+  app-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Rust 1.100.1 + clippy + wasm32 + wasm-pack
+        run: |
+          rustup toolchain install 1.100.1 --component clippy --target wasm32-unknown-unknown
+          curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
+      - working-directory: verified-web-template
+        run: npm ci && npx playwright install --with-deps chromium
+      - working-directory: verified-web-template
+        run: npm run wasm:build && npm run verify:fast && npm run test:pbt && npm run build:ui && npm run verify:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: template-e2e-evidence
+          path: |
+            verified-web-template/artifacts/e2e/report.md
+            verified-web-template/artifacts/e2e/screenshots/*.png
+          if-no-files-found: ignore
+
+  pr-review-packet:
+    needs: [verus, tla, app-gates]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: template-verus-report, path: verified-web-template/artifacts }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: template-tla-report, path: verified-web-template/artifacts }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: template-e2e-evidence, path: verified-web-template/artifacts/e2e }
+      - name: Generate PR Review Packet
+        working-directory: verified-web-template
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ -n "$BASE_REF" ]; then
+            node tools/generate-pr-review-summary.mjs --base "origin/$BASE_REF"
+          else
+            node tools/generate-pr-review-summary.mjs
+          fi
+          cat artifacts/pr-review-summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Enforce upstream gate status
+        if: needs.verus.result != 'success' || needs.tla.result != 'success' || needs.app-gates.result != 'success'
+        run: exit 1

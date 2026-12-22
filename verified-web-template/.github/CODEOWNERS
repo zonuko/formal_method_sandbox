@@ -1,0 +1,17 @@
+# Protect Verification Policy, Core Guards, Contracts, and Trust Boundaries
+/verification.policy.json @zonuko
+/.github/ @zonuko
+/crates/xtask/ @zonuko
+/tools/ @zonuko
+/tests/arch/ @zonuko
+/eslint.config.mjs @zonuko
+/.oxlintrc.json @zonuko
+/package.json @zonuko
+/crates/verified-core/ @zonuko
+/crates/wasm-bridge/ @zonuko
+/specs/ @zonuko
+/packages/shared/src/wasmClient.ts @zonuko
+/packages/api/src/ports/ @zonuko
+/packages/api/src/adapters/ @zonuko
+/packages/api/src/entry.* @zonuko
+/packages/api/src/db/queries/ @zonuko

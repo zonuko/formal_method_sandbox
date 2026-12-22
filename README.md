@@ -74,6 +74,14 @@
 - [`tests/`](ticket-escrow-app/tests/) & [`specs/TicketEscrow.tla`](ticket-escrow-app/specs/TicketEscrow.tla) — L1 アーキテクチャテスト・`slop-guard`・WASM 53bit 境界テスト・`fast-check` Stateful PBT・Playwright E2E・TLA+ モデル検査
 - [技術解説＆読み解きガイド](ticket-escrow-app/docs/architecture-guide.md) / [人間レビューガイド（コードレビューの代替 5 項目）](ticket-escrow-app/docs/human-review-guide.md) / [README](ticket-escrow-app/README.md)
 
+### 7. [`verified-web-template/`](verified-web-template/) — 汎用 Web アプリ開発テンプレート（ヘキサゴナル TS × Rust/WASM Verus × ポリシー駆動検証 × コンテナ/Cloudflare 両対応）
+
+最小限の汎用ドメイン核（`workflow` + `quota_ledger`）と、**Core Guards（必須の最低限土台）＋ Pluggable Gates（`verification.policy.json` + `tests/arch/custom/`）** を備えた、そのまま新規プロダクトに転用できる汎用テンプレートです。
+
+- [`verification.policy.json`](verified-web-template/verification.policy.json) & [`tools/run-gate.mjs`](verified-web-template/tools/run-gate.mjs) — 必須 Core Guards を保証しつつアプリ単位で検証レイヤーを柔軟に設計
+- [`packages/api/src/`](verified-web-template/packages/api/src/) — 厳格ヘキサゴナル（`ports/`・`domain/`・`adapters/primary/`・`adapters/secondary/`）＋ **Docker コンテナ (`Dockerfile`) & Cloudflare Workers (`wrangler.toml`)** デュアルランタイム
+- [検証戦略ガイド](verified-web-template/docs/verification-strategy.md) / [README](verified-web-template/README.md)
+
 ---
 
 ## 実行コマンド一覧

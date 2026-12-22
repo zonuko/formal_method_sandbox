@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "profile": "balanced-verified-web",
+  "description": "Minimum mandatory Core Guards + configurable Pluggable Verification Gates.",
+  "coreGuards": {
+    "cheatGuard": true,
+    "boundaryGuard": true,
+    "strictTypesAndClippy": true,
+    "wasmBridgeTests": true
+  },
+  "gates": {
+    "verus": {
+      "enabled": true,
+      "requiredIn": "pr",
+      "crate": "verified-core",
+      "rationale": "Unbounded mathematical proof for critical state transitions and invariants."
+    },
+    "statechart": {
+      "enabled": true,
+      "requiredIn": "fast",
+      "artifact": "artifacts/state-chart.md",
+      "rationale": "Keep generated state diagram synchronized with verified-core implementation."
+    },
+    "tla": {
+      "enabled": true,
+      "requiredIn": "deep",
+      "spec": "specs/Workflow.tla",
+      "config": "specs/Workflow.cfg",
+      "rationale": "Exhaustive concurrency / idempotency model checking."
+    },
+    "slopGuard": {
+      "enabled": true,
+      "requiredIn": "fast",
+      "targets": ["packages/ui/src"],
+      "rationale": "Prevent AI slop in UI layer (no useEffect, raw timers, or stale comments)."
+    },
+    "archRules": {
+      "enabled": true,
+      "requiredIn": "fast",
+      "customDir": "tests/arch/custom",
+      "rationale": "Enforce hexagonal boundaries, SQL/theme isolation, and app-specific domain guardrails."
+    },
+    "uiUnit": {
+      "enabled": true,
+      "requiredIn": "fast",
+      "rationale": "Fast Node unit tests for pure UI view-models and Zod boundary schemas."
+    },
+    "pbt": {
+      "enabled": true,
+      "requiredIn": "pr",
+      "rationale": "Stateful property-based testing across repository + idempotency + WASM core."
+    },
+    "e2e": {
+      "enabled": true,
+      "requiredIn": "pr",
+      "rationale": "Real-browser Playwright verification with screenshots for human UX review."
+    }
+  },
+  "reviewPacket": {
+    "guardrailPaths": [
+      "verification.policy.json",
+      "crates/xtask/",
+      "tools/",
+      "tests/arch/",
+      "eslint.config.mjs",
+      ".oxlintrc.json",
+      "package.json",
+      ".github/workflows/",
+      ".github/CODEOWNERS"
+    ],
+    "trustBoundaryPaths": [
+      "crates/wasm-bridge/",
+      "packages/shared/src/wasmClient.ts",
+      "packages/api/src/ports/",
+      "packages/api/src/adapters/",
+      "packages/api/src/entry.",
+      "packages/api/src/db/queries/"
+    ],
+    "behaviorSpecPaths": [
+      "artifacts/state-chart.md",
+      "specs/feature-map.json",
+      "specs/",
+      "crates/verified-core/src/"
+    ]
+  }
+}

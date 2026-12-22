@@ -1,0 +1,17 @@
+:root {
+  --ui-bg: #0c1222;
+  --ui-surface: #141d35;
+  --ui-surface-alt: #1c2745;
+  --ui-border: #2c3a62;
+  --ui-text: #eef3ff;
+  --ui-muted: #98a9cf;
+  --ui-accent: #5b8cff;
+  --ui-accent-strong: #3b6cf0;
+  --ui-success: #22c55e;
+  --ui-success-bg: rgba(34, 197, 94, 0.14);
+  --ui-danger: #ef4444;
+  --ui-danger-bg: rgba(239, 68, 68, 0.14);
+  --ui-radius: 12px;
+  --ui-font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  --ui-font-mono: "JetBrains Mono", ui-monospace, monospace;
+}

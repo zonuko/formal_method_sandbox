@@ -1,0 +1,36 @@
+Command: cargo-verus verify -p verified-core
+ExitCode: 0
+
+verification results:: 2408 verified, 0 errors
+verification results:: 31 verified, 0 errors
+
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling verus_prettyplease v0.0.0-2026-12-06-0432
+   Compiling hashbrown v0.17.2
+   Compiling serde_core v1.0.230
+   Compiling equivalent v1.0.3
+   Compiling convert_case v0.4.0
+   Compiling serde v1.0.230
+   Compiling vstd v0.0.0-2026-12-13-1030
+    Checking verus_builtin v0.0.0-2026-12-13-1030
+   Compiling indexmap v2.15.0
+   Compiling verus_syn v0.0.0-2026-12-06-0432
+   Compiling syn v2.0.119
+   Compiling syn v3.0.10
+   Compiling serde_derive v1.0.230
+   Compiling synstructure v0.13.2
+   Compiling verus_state_machines_macros v0.0.0-2026-12-06-0432
+   Compiling verus_builtin_macros v0.0.0-2026-12-13-1030
+    Checking verified-core v0.1.0 (C:\Users\fuji3\develop\03.github\formal_method_sandbox\verified-web-template\crates\verified-core)
+warning: unused dependency `serde`
+ --> crates\verified-core\Cargo.toml:8:1
+  |
+8 | serde = { version = "1.0", features = ["derive"] }
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `serde`
+warning: `verified-core` (manifest) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 58.78s

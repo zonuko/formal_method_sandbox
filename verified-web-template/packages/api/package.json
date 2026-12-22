@@ -1,0 +1,16 @@
+{
+  "name": "@app/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/entry.node.ts"
+  },
+  "dependencies": {
+    "@app/shared": "*",
+    "@hono/node-server": "^1.14.1",
+    "hono": "^4.7.4",
+    "tsx": "^4.19.4",
+    "zod": "^3.24.2"
+  }
+}

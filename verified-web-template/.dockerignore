@@ -1,0 +1,7 @@
+node_modules
+target
+.git
+.wrangler
+artifacts/e2e/screenshots
+*.tsbuildinfo
+*.log

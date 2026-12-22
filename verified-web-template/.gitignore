@@ -1,0 +1,12 @@
+node_modules/
+target/
+dist/
+packages/*/dist/
+packages/core-wasm/pkg/
+artifacts/e2e/screenshots/
+artifacts/pr-review-summary.md
+*.tsbuildinfo
+*.log
+specs/states/
+.wrangler/
+.DS_Store

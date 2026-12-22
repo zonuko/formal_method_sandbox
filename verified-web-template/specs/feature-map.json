@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "appName": "verified-web-template",
+  "features": [
+    {
+      "id": "role-switcher",
+      "testId": "role-switcher",
+      "layer": "ui",
+      "description": "Switch active actor role (Owner / Admin / Outsider)"
+    },
+    {
+      "id": "action-feedback",
+      "testId": "action-feedback",
+      "layer": "ui",
+      "description": "Latest action status or verified core rejection banner"
+    },
+    {
+      "id": "workflow-panel",
+      "testId": "workflow-panel",
+      "layer": "ui",
+      "description": "Workflow transition and quota reserve/release controls"
+    },
+    {
+      "id": "wasm-preview",
+      "testId": "wasm-preview",
+      "layer": "ui",
+      "description": "Real-time browser WASM reserve validation preview"
+    },
+    {
+      "id": "audit-panel",
+      "testId": "audit-panel",
+      "layer": "ui",
+      "description": "Live quota conservation & 53-bit safety invariant badges"
+    }
+  ]
+}

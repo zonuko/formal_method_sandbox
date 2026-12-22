@@ -1,0 +1,22 @@
+name = "verified-web-template"
+main = "packages/api/src/entry.cloudflare.ts"
+compatibility_date = "2026-01-01"
+
+[assets]
+directory = "./packages/ui/dist"
+binding = "ASSETS"
+
+[[rules]]
+type = "CompiledWasm"
+globs = ["**/*.wasm"]
+fallthrough = true
+
+# Optional: Uncomment when attaching Cloudflare D1 or Durable Objects in production.
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "app-db"
+# database_id = "replace-with-your-d1-id"
+#
+# [[durable_objects.bindings]]
+# name = "STATE_DO"
+# class_name = "AppStateDO"

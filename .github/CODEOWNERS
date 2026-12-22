@@ -20,3 +20,16 @@
 /ticket-escrow-app/packages/api/src/adapters/ @zonuko
 /ticket-escrow-app/packages/api/src/app.ts @zonuko
 /ticket-escrow-app/packages/api/src/db/queries/ @zonuko
+
+/.github/workflows/verified_web_template_ci.yml @zonuko
+/verified-web-template/verification.policy.json @zonuko
+/verified-web-template/crates/xtask/ @zonuko
+/verified-web-template/tools/ @zonuko
+/verified-web-template/tests/arch/ @zonuko
+/verified-web-template/crates/verified-core/ @zonuko
+/verified-web-template/crates/wasm-bridge/ @zonuko
+/verified-web-template/specs/ @zonuko
+/verified-web-template/packages/api/src/ports/ @zonuko
+/verified-web-template/packages/api/src/adapters/ @zonuko
+/verified-web-template/packages/api/src/entry.* @zonuko
+/verified-web-template/packages/api/src/db/queries/ @zonuko
